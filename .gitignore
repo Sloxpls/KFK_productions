@@ -1,26 +1,11 @@
 __pycache__
-
 venv
 .env
-
 node_modules
-
 .vscode
-uploads
-
 db.sqlite3
-
-tracks
 dist
-
-kfk.db
-
 .idea
-
-uploaded_tracks
-uploaded_media
-playlist_covers
-
 certs
 
 
