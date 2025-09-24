@@ -1,6 +1,5 @@
 from django.db import models
 
-# Create your models here.
 from django.db import models
 
 class Song(models.Model):
@@ -17,7 +16,6 @@ class Song(models.Model):
     ]
 
     title = models.CharField(max_length=255)
-    # Allow creating a dummy song without a file (placeholder)
     file = models.FileField(upload_to='songs/', blank=True, null=True)  # stores the file and the path
     is_empty = models.BooleanField(default=False, help_text='Marked true if created as a placeholder without audio file')
     lyrics = models.TextField(blank=True, null=True, help_text='Optional lyrics text to drive video generation')

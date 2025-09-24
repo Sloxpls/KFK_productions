@@ -7,14 +7,11 @@ from django.conf.urls.static import static
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    # Auth endpoints should come before the generic 'api/' include
     path('api/auth/login/', TokenObtainPairView.as_view(), name='token_obtain_pair'),
     path('api/auth/refresh/', TokenRefreshView.as_view(), name='token_refresh'),
 
-    # Your API
     path('api/', include('songs.urls')),
 
-    # Catch-all: serve Vue index.html for client-side routes, excluding api/admin/static/media
     re_path(r'^(?!static/|media/|api/|admin/).*$', TemplateView.as_view(template_name='index.html')),
 ]
 

@@ -11,7 +11,6 @@ from django_filters.rest_framework import DjangoFilterBackend
 class SongViewSet(viewsets.ModelViewSet):
     queryset = Song.objects.all()
     serializer_class = SongSerializer
-    # Accept JSON, form, and multipart for create/update
     parser_classes = (JSONParser, FormParser, MultiPartParser)
     permission_classes = [permissions.IsAuthenticated]
     filter_backends = [DjangoFilterBackend, filters.SearchFilter]
@@ -25,7 +24,6 @@ class SongViewSet(viewsets.ModelViewSet):
 class PlaylistViewSet(viewsets.ModelViewSet):
     queryset = Playlist.objects.all()
     serializer_class = PlaylistSerializer
-    # Accept both JSON and multipart (for album_image)
     parser_classes = (JSONParser, FormParser, MultiPartParser)
     permission_classes = [permissions.IsAuthenticated]
     filter_backends = [DjangoFilterBackend, filters.SearchFilter]

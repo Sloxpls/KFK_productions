@@ -33,26 +33,21 @@ class SongSerializer(serializers.ModelSerializer):
         return None
 
     def _maybe_generate_video(self, song: Song):
-        # If lyrics exist and no video yet, attempt generation synchronously
         lyrics = song.lyrics
         if lyrics and not song.video_file:
             try:
                 from .video_generation import generate_video_for_lyrics
                 audio_path = song.file.path if song.file else None
                 prompt, video_path = generate_video_for_lyrics(lyrics, song.title, audio_path)
-                # Save prompt and attach file
                 song.video_prompt = prompt
-                # Attach the generated file to FileField
                 from django.core.files import File
                 with open(video_path, 'rb') as f:
                     song.video_file.save(os.path.basename(video_path), File(f), save=False)
                 song.save()
             except Exception:
-                # Silently ignore generation errors; keep API responsive
                 pass
 
     def create(self, validated_data):
-        # Automatically mark as empty if no file is provided
         file = validated_data.get('file')
         if not file:
             validated_data['is_empty'] = True
@@ -63,16 +58,13 @@ class SongSerializer(serializers.ModelSerializer):
         return song
 
     def update(self, instance, validated_data):
-        # If file is added later, clear is_empty
         file = validated_data.get('file', serializers.empty)
         if file is not serializers.empty:
             if file:
                 validated_data['is_empty'] = False
             else:
-                # explicitly setting file to None keeps placeholder
                 validated_data['is_empty'] = True
         song = super().update(instance, validated_data)
-        # If lyrics were added/changed and no video exists, try generating
         self._maybe_generate_video(song)
         return song
 
@@ -118,7 +110,6 @@ class PlaylistSerializer(serializers.ModelSerializer):
     def update(self, instance, validated_data):
         songs_data = validated_data.pop("playlistsong_set", None)
         instance.title = validated_data.get("title", instance.title)
-        # allow updating album_image
         if 'album_image' in validated_data:
             instance.album_image = validated_data.get('album_image')
         if 'status' in validated_data:
